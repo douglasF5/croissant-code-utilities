@@ -1,3 +1,4 @@
+import type { BaseRecord } from '../is-record/is-record';
 import { isPlainObject } from '../object/is-plain-object/is-plain-object';
 
 /** It represents result object, which is a regular object with an `ok` propety that can be used for for type discrimination. */
@@ -5,7 +6,7 @@ export type Result<Ok extends boolean, Value extends object = {}> = { readonly o
 export const okProperty = 'ok';
 
 /** It represents a result object with mostly unknown shape. */
-type BaseResult = Result<boolean, Record<PropertyKey, unknown>>;
+type BaseResult = Result<boolean, BaseRecord>;
 
 /** Wraps a value in a result object. */
 export function wrapInResult<Ok extends boolean, Value>(ok: Ok, input: Value): Result<Ok, { content: Value; }> {

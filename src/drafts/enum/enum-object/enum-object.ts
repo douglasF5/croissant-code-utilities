@@ -1,4 +1,5 @@
 import { isEmptyArray } from '../../array/is-empty-array/is-empty-array';
+import type { BaseRecord } from '../../is-record/is-record';
 import { isPlainObject } from '../../object/is-plain-object/is-plain-object';
 
 /**
@@ -39,13 +40,13 @@ export function isEnumObject(input: unknown): input is BaseEnumObject {
 
   // - check if it has at least one own property
   // == there are no string keys for own properties
-  if (isEmptyArray(Object.keys(stringKeysFromEnumerableProps))) return false;
+  if (isEmptyArray(stringKeysFromEnumerableProps)) return false;
 
   // - check if every key for all own properties is a string and identical to the property value
   for (const key of stringKeysFromEnumerableProps) {
     // - continue if key and value are both strings
     // the value is being cast here to make TypeScript happy, but the runtime logic should be correct to produce the correct value
-    const mbValue = (input as Record<PropertyKey, unknown>)?.[key];
+    const mbValue = (input as BaseRecord)?.[key];
     if (typeof mbValue === 'string' && key === mbValue) continue;
 
     // - return false if at least one value doesn't satisfy the conditions above

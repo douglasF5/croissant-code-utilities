@@ -37,8 +37,15 @@ if (isEmail(maybeEmail)) {
 
 # Unbranding a type
 
+Unbrand utilities tend to be overly complex and/or inefficient, so I recommend using a brand lookup instead. A brand lookup preserves the raw type so you inspect it at any time.
+
 ```typescript
-type UserId = Branded<string, "userId">;
-// Here, the brand gets striped away, so the type resolves to the primitive type.
-type UnbrandedUserId = Unbranded<UserId, string>;
+// Define brand loopup
+type BrandedUserId = BrandLookup<string, "userId">;
+// Using the branded type
+function updateUser(user: BrandedUserId["brand"]) {
+  // logic goes here
+}
+// If you ever need the raw type the branded type is based on, just look it up
+type UnbrandedUserId = BrandedUserId["raw"]; //=> string
 ```

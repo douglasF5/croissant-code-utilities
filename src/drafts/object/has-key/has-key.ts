@@ -1,4 +1,6 @@
-function hasKey<T extends Record<PropertyKey, unknown>, K extends string>(obj: T, key: K): obj is T & Record<K, T[K]> {
+import type { BaseRecord } from '../../is-record/is-record';
+
+function hasKey<T extends BaseRecord, K extends string>(obj: T, key: K): obj is T & Record<K, T[K]> {
   return key in obj;
 }
 

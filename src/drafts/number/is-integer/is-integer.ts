@@ -1,8 +1,7 @@
-import type { OptionalBrand } from '../../branded/branded';
+/** Brand for the integer number type. */
+export type IntegerNumberBrand = 'integerNumber';
 
-type IntegerNumberBrand = 'integerNumber';
-
-/** Checks if a value is an integer. It can be optionally branded. */
-export function isInteger<B extends IntegerNumberBrand | void = void>(value: number): value is OptionalBrand<number, B> {
-  return Number.isInteger(value);
+/** Checks if a value is an integer. */
+export function isInteger(input: unknown): input is number {
+  return Number.isInteger(input);
 }

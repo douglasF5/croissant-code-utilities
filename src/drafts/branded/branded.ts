@@ -9,6 +9,3 @@ export type BrandLookup<T, B extends string> = {
   readonly brand: Branded<T, B>;
   readonly raw: T;
 };
-
-/** Optionally applies a brand to a type. */
-export type OptionalBrand<T, B extends string | void = void> = B extends string ? Branded<T, B> : T;

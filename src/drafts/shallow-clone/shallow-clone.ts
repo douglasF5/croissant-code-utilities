@@ -1,13 +1,15 @@
-import { cloneProperty, isClonable, type Clonable } from '../clonable/clonable';
+import type { BaseArray } from '../array/is-array/is-array';
 import { isPrimitiveValue, type PrimitiveValue } from '../is-primitive/is-primitive';
-import { isPlainObject, type PlainObject } from '../object/is-plain-object/is-plain-object';
+import type { BaseMap } from '../map/is-map/is-map';
+import { isPlainObject, type PlainObject, type PlainObjectBrand } from '../object/is-plain-object/is-plain-object';
+import type { BaseSet } from '../set/is-set/is-set';
+import { withBrand } from '../type-predicate/type-predicate';
 
 export type Cloned = PrimitiveValue
   | PlainObject
-  | Clonable
-  | Array<unknown>
-  | Map<PropertyKey, unknown>
-  | Set<unknown>
+  | BaseArray
+  | BaseMap
+  | BaseSet
   | Date
   | RegExp
   | ArrayBuffer
@@ -27,13 +29,8 @@ export function shallowClone<T>(input: T): Cloned {
   // == primitive
   if (isPrimitiveValue(input)) return input;
 
-  // == object that conforms to the clonable interface, prioritize the custom clone method
-  if (isClonable(input)) {
-    return input[cloneProperty](input);
-  }
-
   // == plain object
-  if (isPlainObject<'plainObject'>(input)) return { ...input };
+  if (withBrand<PlainObjectBrand>(input, isPlainObject)) return { ...input };
 
   // In general, make sure to check if objects are direct instances of built-in classes to avoid mistakenly cloning the value using a super class
   // == date

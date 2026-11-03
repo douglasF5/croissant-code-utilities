@@ -1,8 +1,7 @@
-import type { OptionalBrand } from "../../branded/branded";
+/** Brand for the finite number type. */
+export type FiniteNumberBrand = 'finiteNumber';
 
-type FiniteNumberBrand = 'finiteNumber';
-
-/** Checks if a value is a finite number. It excludes NaN, Infinity, and -Infinity. It can be used as a type guard and optionally branded. */
-export function isFiniteNumber<B extends FiniteNumberBrand | void = void>(value: unknown): value is OptionalBrand<number, B> {
-  return Number.isFinite(value);
+/** Checks if a value is a finite number. It excludes NaN, Infinity, and -Infinity. */
+export function isFiniteNumber(input: unknown): input is number {
+  return Number.isFinite(input);
 }

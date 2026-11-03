@@ -1,3 +1,4 @@
+import type { BaseRecord } from '../../is-record/is-record';
 import { isPlainObject } from '../is-plain-object/is-plain-object';
 
 /** It represents a tagged object, which is a regular object with a `__tag` propety that can be used for for identification or type discrimination. */
@@ -5,7 +6,7 @@ export type TaggedObject<Tag extends string, Value extends object = {}> = { __ta
 export const tagProperty = '__tag';
 
 /** It represents a tagged object with mostly unknown shape. */
-type BaseTaggedObject = TaggedObject<string, Record<PropertyKey, unknown>>;
+type BaseTaggedObject = TaggedObject<string, BaseRecord>;
 
 /** Simple way to extract the primitive type out of a tagged object type. */
 export type UntaggedObject<V> = V extends TaggedObject<string, infer Value> ? Omit<Value, typeof tagProperty> : never;

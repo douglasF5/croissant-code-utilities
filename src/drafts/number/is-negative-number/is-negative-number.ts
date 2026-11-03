@@ -1,9 +1,9 @@
-import type { OptionalBrand } from '../../branded/branded';
 import { isFiniteNumber } from '../is-finite-number/is-finite-number';
 
-type NegativeNumberBrand = 'negativeNumber';
+/** Brand for the negative number type. */
+export type NegativeNumberBrand = 'negativeNumber';
 
-/** Checks if a value is a negative number. It can be optionally branded. */
-export function isNegativeNumber<B extends NegativeNumberBrand | void = void>(value: number): value is OptionalBrand<number, B> {
-  return isFiniteNumber(value) && value < 0;
+/** Checks if a value is a negative number. */
+export function isNegativeNumber(input: unknown): input is number {
+  return isFiniteNumber(input) && input < 0;
 }
