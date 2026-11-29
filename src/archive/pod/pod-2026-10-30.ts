@@ -1,8 +1,11 @@
-import { Emitter, type ArgsFrom, type CallbackWith } from '../../drafts/emitter/emitter/emitter';
+import { Emitter, type ArgsFrom, type CallbackWith } from '../emitter/emitter/emitter';
 
 type ComputeNextStateFunction<S> = (currentState: S) => S;
 
-/** Creates light-weight state stores. */
+/** 
+ * Creates light-weight state stores.
+ * @deprecated
+ * */
 export class Pod<S> {
   #value: S;
   #emitter: Emitter<S>;

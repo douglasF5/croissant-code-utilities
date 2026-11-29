@@ -1,2 +1,0 @@
-/** Annotation for explicitly marking function parameters meant to be mutated inside the function. */
-export type MutationAllowed<FunctionParameter extends object> = FunctionParameter extends object ? FunctionParameter : never;
