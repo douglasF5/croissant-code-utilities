@@ -1,5 +1,68 @@
 # Croissant Code Utilities & Playground
 
+## Table of contents
+* [Directories structure](#directories-structure)
+
+## Directories structure
+- `/lib-*`
+  - It represents a library and groups module diretories and module groups
+  - It may have a `README.md` file for documentation
+- `/module-group`
+  - It groups module diretories
+  - It may have a `README.md` file for documentation
+- `/module`
+  - It contains source code, tests, and documentation
+  - Source code typically lives in a single file, but it's ok to have multiple files for better organization
+  - Tests are optional for modules that only export types, constants, or trivial code
+```
+.
+├── /lib-typescript (Library directory)
+│   ├── README.md (Library documentation)
+│   ├── /array (Module group)
+│   │   ├── README.md (Group documentation)
+│   │   ├── /chunk-array
+│   │   ├── /map-array-slice
+│   │   └── ...
+│   ├── /result (Module directory)
+│   │   ├── README.md (Module documentation)
+│   │   ├── result.ts
+│   │   └── result.test.ts
+│   └── ...
+├── /lib-react
+└── ...
+```
+
+## Module documentation
+- Basic module metadata
+  - name
+  - description
+    - briefly describe what the module offers
+  - status
+    - draft
+      - source code is in progress, unstable, or missing tests
+    - stable
+      - source code is complete, tested, and available for use
+      - conditions and recommendations may apply
+    - sunset
+      - it's no longer recommended to import from the module
+      - current imports are temporarily kept until full deprecation for compatibility
+    - deprecated
+      - code from the module is not supposed to be used
+      - module directory is archived
+      - source code is unreacheable (not exported) and available only for reference
+- Status by module part
+  - Parts: source code, tests, documentation
+  - Status:
+    - complete
+    - unavailable – won't be added
+    - todo – will be added
+    - draft – in progress, partially available
+- Other sections
+  - Usage
+
+---
+
+## What is
 A personal collection of TypeScript/JavaScript utilities, patterns, types, React utilities, and experiments.
 
 This project exists primarily for **learning, practicing, and exploring software development concepts**. Some utilities may eventually be useful in production projects, but production-readiness is not the primary goal.

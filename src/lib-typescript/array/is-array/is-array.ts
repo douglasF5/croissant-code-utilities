@@ -1,4 +1,4 @@
-import type { TypePredicate } from '../../type-predicate/type-predicate';
+import type { PredicativeGuard } from '../../type-guard/predicative-guards/predicative-guards';
 
 /** It represents the most loose shape of an array. */
 export type SomeArray = Array<unknown>;
@@ -20,6 +20,6 @@ export function isArrayInstance(input: unknown): input is SomeArray {
 }
 
 /** Checks if a value is an array and its containing elements that conform to a specific type. */
-export function isArrayOf<T>(input: unknown, predicate: TypePredicate<T>): input is Array<T> {
+export function isArrayOf<T>(input: unknown, predicate: PredicativeGuard<T>): input is Array<T> {
   return isSomeArray(input) && input.every(predicate);
 }

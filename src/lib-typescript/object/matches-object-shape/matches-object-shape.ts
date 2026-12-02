@@ -2,22 +2,22 @@ import type { SomeRecord } from '../is-record/is-record';
 import { isNullish } from '../../nullability/is-nullish/is-nullish';
 import { isPlainObject } from '../is-plain-object/is-plain-object';
 import type { Prettify } from '../../prettify/prettify';
-import { type TypePredicate } from '../../type-predicate/type-predicate';
+import { type PredicativeGuard } from '../../type-guard/predicative-guards/predicative-guards';
 import { isUnionOf } from '../../is-union-of/is-union-of';
 import { isString } from '../../string/is-string/is-string';
-import { literal } from '../../literals/literals';
+import { literal } from '../../primitive-value/literal/literal';
 
 /** It represents the most loose shape of an object descriptor. */
-type SomeObjectShapeDescriptor = Readonly<Record<PropertyKey, TypePredicate<unknown>>>;
+type SomeObjectShapeDescriptor = Readonly<Record<PropertyKey, PredicativeGuard<unknown>>>;
 
 /** Mapping between type predicates and the values each function checks. */
 export type ObjectShapeFromDescriptor<
   T extends SomeObjectShapeDescriptor,
   O extends keyof T = never
 > = Prettify<{
-  [K in keyof T as K extends O ? K : never]?: T[K] extends TypePredicate<infer U> ? U : never;
+  [K in keyof T as K extends O ? K : never]?: T[K] extends PredicativeGuard<infer U> ? U : never;
 } & {
-  [K in keyof T as K extends O ? never : K]: T[K] extends TypePredicate<infer U> ? U : never;
+  [K in keyof T as K extends O ? never : K]: T[K] extends PredicativeGuard<infer U> ? U : never;
 }>;
 
 /** It represents the options for matching object shapes. */

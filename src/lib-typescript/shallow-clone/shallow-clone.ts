@@ -1,9 +1,9 @@
 import type { SomeArray } from '../array/is-array/is-array';
-import { isPrimitiveValue, type PrimitiveValue } from '../is-primitive/is-primitive';
+import { isPrimitiveValue, type PrimitiveValue } from '../primitive-value/is-primitive/is-primitive';
 import type { SomeMap } from '../map/is-map/is-map';
 import { isPlainObject, type PlainObject, type PlainObjectBrand, type PlainObjectBrandLookUp } from '../object/is-plain-object/is-plain-object';
 import type { SomeSet } from '../set/is-set/is-set';
-import { withBrand } from '../with-brand/with-brand';
+import { withBrand } from '../type-guard/with-brand/with-brand';
 
 export type Cloned = PrimitiveValue
   | PlainObject

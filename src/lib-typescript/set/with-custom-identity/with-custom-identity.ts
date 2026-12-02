@@ -1,4 +1,4 @@
-import type { PrimitiveValue } from '../../is-primitive/is-primitive';
+import type { PrimitiveValue } from '../../primitive-value/is-primitive/is-primitive';
 
 /** It returns a new set only with items that have a unique identity descriptor. */
 export function setWithCustomIdentity<T, I extends PrimitiveValue>(getIdentity: (value: T, index: number) => I, ...values: T[]) {

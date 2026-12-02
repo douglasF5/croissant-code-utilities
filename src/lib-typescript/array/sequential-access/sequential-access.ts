@@ -1,7 +1,8 @@
 import { isNullish } from '../../nullability/is-nullish/is-nullish';
-import { finiteNumberOr } from '../../number/finite-number-or/finite-number-or';
 import { isBetween } from '../../number/is-between/is-between';
+import { isFiniteNumber } from '../../number/is-finite-number/is-finite-number';
 import { toNaturalInteger } from '../../number/to-natural-integer/to-natural-integer';
+import { valueOr } from '../../value-or/value-or';
 
 /** It describes the configuration for accessing values from an array sequentially. */
 type SequentialAccessDescriptor = Readonly<{
@@ -28,7 +29,7 @@ export function createSequentialAccessDescriptor(startIndex = 0, shouldCycle = f
 
 /** It access the element at a given index in an array while still supporting sequential access. */
 export function getAt<T>(index: number, array: T[], sequentialDescriptor: SequentialAccessDescriptor) {
-  const normalizedTargetIndex = finiteNumberOr(toNaturalInteger(index), 0);
+  const normalizedTargetIndex = valueOr(toNaturalInteger(index), isFiniteNumber, 0);
   if (isBetween(normalizedTargetIndex, 0, array.length - 1)) {
     sequentialDescriptor.setCurrentIndex(normalizedTargetIndex);
     return array[normalizedTargetIndex];

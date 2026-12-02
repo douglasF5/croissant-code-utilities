@@ -1,5 +1,5 @@
 import { breakConstant } from '../../break-constant/break-constant';
-import type { TypePredicate } from '../../type-predicate/type-predicate';
+import type { PredicativeGuard } from '../../type-guard/predicative-guards/predicative-guards';
 import { forEachOwnProperty } from '../for-each-own-property/for-each-own-property';
 import { isHollowObject } from '../is-hollow-object/is-hollow-object';
 
@@ -12,7 +12,7 @@ export function isSomeRecord(input: unknown): input is SomeRecord {
 }
 
 /** Checks if a value conforms to a given Record shape. */
-export function isRecordOf<K extends PropertyKey, V>(input: unknown, keyPredicate: TypePredicate<K>, valuePredicate: TypePredicate<V>): input is Record<K, V> {
+export function isRecordOf<K extends PropertyKey, V>(input: unknown, keyPredicate: PredicativeGuard<K>, valuePredicate: PredicativeGuard<V>): input is Record<K, V> {
   // - check if input is an object
   if (!isSomeRecord(input)) return false;
 

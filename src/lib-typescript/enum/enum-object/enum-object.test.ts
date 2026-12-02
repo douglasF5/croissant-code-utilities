@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-
 import { createEnumObject } from "./enum-object";
 
 describe("createEnumObject", () => {

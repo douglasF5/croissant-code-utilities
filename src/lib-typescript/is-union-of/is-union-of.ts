@@ -1,16 +1,11 @@
-import type { TypePredicate } from '../type-predicate/type-predicate';
+import type { PredicativeGuardFor } from '../type-guard/predicative-guards/predicative-guards';
 
-/** Type union based on a list of type predicates. */
-type UnionOf<T extends readonly TypePredicate<unknown>[]> = {
-  [K in keyof T]: T[K] extends TypePredicate<infer U> ? U : never;
-}[number];
-
-/** Narrows a value's type based on an array of predicates. */
-export function isUnionOf<P extends readonly TypePredicate<unknown>[]>(
+/** Type guard that narrows a value's type based on an array of type guard functions. */
+export function isUnionOf<V extends readonly unknown[]>(
   input: unknown,
-  ...predicates: P
-): input is UnionOf<P> {
+  ...typeGuards: PredicativeGuardFor<V>
+): input is V[number] {
   return Array.isArray(input)
-    && input.length === predicates.length
-    && predicates.every((predicate, index) => Object.hasOwn(input, index) && predicate(input[index]));
+    && input.length === typeGuards.length
+    && typeGuards.every((predicate, index) => Object.hasOwn(input, index) && predicate(input[index]));
 }

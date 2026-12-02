@@ -1,4 +1,4 @@
-import type { PrimitiveValue } from '../../is-primitive/is-primitive';
+import type { PrimitiveValue } from '../../primitive-value/is-primitive/is-primitive';
 import { addToSet$ } from '../bulk-update/bulk-update';
 import { someInSet } from '../check-set-elements/check-set-elements';
 

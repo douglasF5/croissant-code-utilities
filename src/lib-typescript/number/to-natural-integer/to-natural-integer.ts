@@ -9,7 +9,7 @@ export function toNaturalInteger(input: unknown) {
   if (isNaturalInteger(input)) return input;
   // - try to parse the input
   const parseResult = catchAndReturn(() => Math.abs(Math.floor(Number(input))));
-  // == parsing has thrown or may be an unacceptable value
+  // == parsing has thrown or may be a rejectable value
   return isThrownObject(parseResult) || !isFiniteNumber(parseResult) || isNaN(parseResult)
     ? NaN
     : parseResult;

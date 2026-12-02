@@ -1,5 +1,6 @@
-import { finiteNumberOr } from '../../number/finite-number-or/finite-number-or';
+import { isFiniteNumber } from '../../number/is-finite-number/is-finite-number';
 import { toNaturalInteger } from '../../number/to-natural-integer/to-natural-integer';
+import { valueOr } from '../../value-or/value-or';
 
 /** Reduces an array slice without producing intermediate arrays. */
 export function reduceArraySlice<T, D>(
@@ -11,8 +12,12 @@ export function reduceArraySlice<T, D>(
   const lastIndex = array.length - 1;
 
   // - resolve slice boundaries
-  const startIndex = Math.min(finiteNumberOr(toNaturalInteger(sliceBoundaries[0]), 0), lastIndex);
-  const endIndex = Math.min(finiteNumberOr(toNaturalInteger(sliceBoundaries[1]), lastIndex), lastIndex);
+  const startIndex = Math.min(
+    valueOr(toNaturalInteger(sliceBoundaries[0]), isFiniteNumber, 0),
+    lastIndex);
+  const endIndex = Math.min(
+    valueOr(toNaturalInteger(sliceBoundaries[1]), isFiniteNumber, lastIndex),
+    lastIndex);
 
   // == start index is greater than end index
   if (startIndex > endIndex) {

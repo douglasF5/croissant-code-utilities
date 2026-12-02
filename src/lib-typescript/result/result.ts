@@ -1,7 +1,5 @@
-import { isBoolean } from '../boolean/is-boolean/is-boolean';
 import { isPlainObject } from '../object/is-plain-object/is-plain-object';
 import type { SomeRecord } from '../object/is-record/is-record';
-import { matchesObjectShape } from '../object/matches-object-shape/matches-object-shape';
 
 /** It represents a result object, which is a regular object with an `ok` boolean propety that can be used for type discrimination. */
 export type Result<Ok extends boolean, Value extends object = {}> = { readonly ok: Ok; } & Value;
@@ -30,5 +28,3 @@ export function isSomeResult(input: unknown): input is SomeResult {
     && Object.hasOwn(input, okProperty)
     && typeof (input as SomeResult)?.[okProperty] === 'boolean';
 }
-
-const isSomeResult2 = (_: unknown) => matchesObjectShape(_, { ok: isBoolean }, { allowExcessiveKeys: true });

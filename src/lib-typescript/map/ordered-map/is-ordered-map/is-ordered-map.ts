@@ -1,5 +1,5 @@
 import { isArrayOf } from '../../../array/is-array/is-array';
-import type { TypePredicate } from '../../../type-predicate/type-predicate';
+import type { PredicativeGuard } from '../../../type-guard/predicative-guards/predicative-guards';
 import { isMapOf } from '../../is-map/is-map';
 import { OrderedMap } from '../ordered-map-next';
 
@@ -12,7 +12,7 @@ export function isSomeOrderedMap(input: unknown): input is SomeOrderedMap {
 }
 
 /** Checks if a value is an ordered map. */
-export function isOrderedMapOf<K, V>(input: unknown, keyPredicate: TypePredicate<K>, valuePredicate: TypePredicate<V>): input is OrderedMap<K, V> {
+export function isOrderedMapOf<K, V>(input: unknown, keyPredicate: PredicativeGuard<K>, valuePredicate: PredicativeGuard<V>): input is OrderedMap<K, V> {
   // - check if input is a valid map object instantiated directly from the Map class
   if (!(isSomeOrderedMap(input))) return false;
 

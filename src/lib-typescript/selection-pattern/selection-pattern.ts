@@ -34,7 +34,7 @@ function expandPattern(pattern: string) {
   return expandedArray;
 }
 
-export const test = expandPattern(selectionPattern);
+const test = expandPattern(selectionPattern);
 
 function getSelected(pattern: string, collection: string[]) {
   const expandedPattern = expandPattern(pattern);
@@ -47,4 +47,4 @@ function getSelected(pattern: string, collection: string[]) {
   return result;
 }
 
-export const selected = getSelected(selectionPattern, items);
+const selected = getSelected(selectionPattern, items);

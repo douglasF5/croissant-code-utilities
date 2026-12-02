@@ -1,4 +1,4 @@
-import type { TypePredicate } from '../../type-predicate/type-predicate';
+import type { PredicativeGuard } from '../../type-guard/predicative-guards/predicative-guards';
 
 /** It represents the most loose shape of a map. */
 export type SomeMap = Map<unknown, unknown>;
@@ -9,7 +9,7 @@ export function isSomeMap(input: unknown): input is SomeMap {
 }
 
 /** Checks if a value is a map with specific keys and values. */
-export function isMapOf<K, V>(input: unknown, keyPredicate: TypePredicate<K>, valuePredicate: TypePredicate<V>): input is Map<K, V> {
+export function isMapOf<K, V>(input: unknown, keyPredicate: PredicativeGuard<K>, valuePredicate: PredicativeGuard<V>): input is Map<K, V> {
   // - check if input is a valid map object instantiated directly from the Map class
   if (!(isSomeMap(input))) return false;
 

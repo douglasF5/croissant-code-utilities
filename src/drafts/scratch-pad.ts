@@ -1,6 +1,6 @@
 import { createEnumObject, isSomeEnumObject, isEnumObjectMember, type SomeEnumObject, type EnumObject, type EnumObjectMember, isEnumObject } from '../lib-typescript/enum/enum-object/enum-object';
 import { createPod as c, Pod } from '../archive/pod/pod-2026-11-24';
-import { bindPredicates, type CompositeTypePredicate, type TypePredicate, type TypePredicateTarget } from '../lib-typescript/type-predicate/type-predicate';
+import { type PredicativeGuard, type PredicativeGuardFor, type TypePredicateTarget } from '../lib-typescript/type-guard/predicative-guards/predicative-guards';
 import { isInteger } from '../lib-typescript/number/is-integer/is-integer';
 import { isSomeResult, okProperty, plainResult, wrapInResult, type SomeResult, type Result } from '../lib-typescript/result/result';
 import { isNullish } from '../lib-typescript/nullability/is-nullish/is-nullish';
@@ -11,17 +11,18 @@ import { isSomeArray, isArrayOf, type SomeArray } from '../lib-typescript/array/
 import { matchesObjectShape } from '../lib-typescript/object/matches-object-shape/matches-object-shape';
 import { isFiniteNumber } from '../lib-typescript/number/is-finite-number/is-finite-number';
 import { divideWithRemainder } from '../lib-typescript/math/divide-with-reminder/divide-with-reminder';
-import { withBrand } from '../lib-typescript/with-brand/with-brand';
+import { withBrand } from '../lib-typescript/type-guard/with-brand/with-brand';
 import { isNaN, type NaNBrandLookup } from '../lib-typescript/number/is-nan/is-nan';
 import { getSyncLoopGuard } from '../lib-typescript/looping/get-sync-loop-guard/get-sync-loop-guard';
-import { literal } from '../lib-typescript/literals/literals';
-import { refined } from '../lib-typescript/refined/refined';
+import { literal } from '../lib-typescript/primitive-value/literal/literal';
+import { refined } from '../lib-typescript/type-guard/refined/refined';
 import type { SomeRecord } from '../lib-typescript/object/is-record/is-record';
-import type { MachineInputFrom } from '../lib-typescript/get-state-machine-updater/get-state-machine-updater';
-import { isCallable, type CallableWithOne, type CallableWithVoid } from '../lib-typescript/function/callable/callable';
+import { isCallable, isSomeCallable, type CallableWithOne, type CallableWithVoid } from '../lib-typescript/function/callable/callable';
+import { isSetOf } from '../lib-typescript/set/is-set/is-set';
+import { bindTypeGuards } from '../lib-typescript/type-guard/bind-type-guards/bind-type-guards';
 
 // # Typing functions
-function validateFn<I extends TypePredicate<unknown>[], O>(input: I, output: TypePredicate<O>) {
+function validateFn<I extends PredicativeGuard<unknown>[], O>(input: I, output: PredicativeGuard<O>) {
   return (fn: Function, ...parameters: I) => {
 
   };
@@ -118,7 +119,7 @@ function insertInOrder$<T>(input: T, $array: T[], compareFn: (a: T, b: T) => num
 type TypeMapperReturn<T, R extends Result<false, object>> = T | R;
 type TypeMapper<T, R extends Result<false, object>> = (input: unknown) => TypeMapperReturn<T, R>;
 
-function createTypeMapper<T, R extends Result<false, object>>(predicate: TypePredicate<T>) {
+function createTypeMapper<T, R extends Result<false, object>>(predicate: PredicativeGuard<T>) {
   return (input: unknown) => predicate(input) ? input : plainResult.rejected;
 }
 
@@ -132,7 +133,7 @@ if (!isSomeResult(rr)) {
 }
 
 /** Checks if a value is an array and its containing elements conform to a specific type. */
-export function mapArrayOf<T>(input: unknown, predicate: TypePredicate<T>) {
+export function mapArrayOf<T>(input: unknown, predicate: PredicativeGuard<T>) {
   if (!isSomeArray(input)) return { ok: false, cause: 'typeMismatch' };
   const failedAt = input.findIndex(element => !predicate(element));
   if (failedAt === -1) {
@@ -156,7 +157,7 @@ const foo3 = (input: unknown) => matchesObjectShape(input, {
 });
 
 function property<T>(
-  valueTypePredicate: TypePredicate<T>,
+  valueTypePredicate: PredicativeGuard<T>,
   propertyDescriptor: {
     isRequired: boolean;
     isGetter: boolean;
@@ -216,11 +217,12 @@ function getOr<O extends object, I extends keyof O>(object: O, index: I, default
 }
 
 // It returns the default if the value is nullable
-function getNonNullableOr<O extends object, I extends keyof O>(object: O, index: I, defaultGetter: O[I] | CallableWithOne<O[I], O[I]>) {
-  return index in object && !isNullish(object[index])
-    ? object[index]
-    : isCallable<CallableWithOne<O[I], O[I]>>(defaultGetter, { arity: 1 })
-      ? defaultGetter(object[index])
+function getNonNullableOr<O extends object, I extends keyof O>(object: O, index: I, defaultGetter: NonNullable<O[I]> | CallableWithOne<NonNullable<O[I]>, NonNullable<O[I]>>) {
+  const value = object[index];
+  return index in object && !isNullish(value)
+    ? value
+    : isCallable<CallableWithOne<NonNullable<O[I]>, NonNullable<O[I]>>>(defaultGetter, { arity: 1 })
+      ? defaultGetter(value)
       : defaultGetter;
 }
 
@@ -250,7 +252,7 @@ const jhkjh2 = getOr([1, true], 1, 0);
 // # Redonly type predicates
 const aaaaa: readonly number[] = [1, 2, 3];
 
-function isReadonlyArray<T extends SomeArray>(input: unknown, typePredicate: TypePredicate<T>): input is ReadonlyArray<T> {
+function isReadonlyArray<T extends SomeArray>(input: unknown, typePredicate: PredicativeGuard<T>): input is ReadonlyArray<T> {
   return isSomeArray(input) && (Object.isFrozen(input) || Object.isFrozen(input));
 }
 
@@ -262,3 +264,26 @@ type G = Options<['readonly', 'optional']>;
 function isInstanceOf<C extends SomeConstructable>(input: unknown, constructable: C): input is C {
   return input instanceof constructable;
 }
+
+// # default guard for switch statements
+type Sts = 'a' | 'b' | 'c' | 'd' | 'e';
+const sts = 'a' as Sts;
+
+switch (sts) {
+  case 'a': {
+    break;
+  }
+  case 'b': {
+    break
+  }
+  case 'c': {
+    break;
+  }
+  default: {
+    sts satisfies never
+  }
+}
+
+// # Return status
+type WrappedReturnStatus = { ok: boolean };
+type ReturnStatus = boolean | WrappedReturnStatus;
