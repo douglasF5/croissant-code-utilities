@@ -33,7 +33,7 @@
 ```
 
 ## Module documentation
-- Basic module metadata
+- Mdule properties
   - name
   - description
     - briefly describe what the module offers
@@ -46,19 +46,25 @@
     - sunset
       - it's no longer recommended to import from the module
       - current imports are temporarily kept until full deprecation for compatibility
+    - review
+      - a bug has been discovered and it's being investigated to get fixed
     - deprecated
       - code from the module is not supposed to be used
       - module directory is archived
       - source code is unreacheable (not exported) and available only for reference
-- Status by module part
+- Module metadata
   - Parts: source code, tests, documentation
   - Status:
     - complete
+    - review
     - unavailable – won't be added
     - todo – will be added
     - draft – in progress, partially available
+  - Dependencies:
+    - internal, external, none, internal/external
 - Other sections
   - Usage
+  - Dependencies
 
 ---
 
