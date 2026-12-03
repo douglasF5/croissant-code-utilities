@@ -4,12 +4,11 @@ description: Functions for moving an element to a different index in an array. T
 status: stable
 ---
 
-# Module contents
-| Part | Status |
-|---|---|
-| Source code | complete |
-| Tests | complete |
-| Documentation | complete |
+# Module metadata
+- Source code: **complete**
+- Tests: **complete**
+- Documentation: **complete**
+- Dependencies: **internal**
 
 # Usage
 - To safely use `repositionInArray$`, make sure it's ok to mutate the array in place.

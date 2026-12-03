@@ -46,6 +46,12 @@ describe('Reposition element in array in place', () => {
       repositionInArray$([1, 2, 3], 0, 0)
     ).toBe(false);
   });
+
+  test('Start index greater than array length', () => {
+    const input = [1, 2, 3];
+    const output = repositionInArray$(input, 10, 0);
+    expect(output).toBe(false);
+  });
 });
 
 // Testing the variant that creates a new array

@@ -4,12 +4,13 @@ import { isNaturalInteger } from '../../number/is-natural-integer/is-natural-int
 /** Moves an element to a different index in the provided array in place. It returns true if the element was repositioned in the array, otherwise, false. */
 export function repositionInArray$<T>($array: T[], fromIndex: number, toIndex: number) {
   if ($array.length === 0
+  // No negative, out-of-bound, or identical indices
     || !isNaturalInteger(fromIndex)
     || !isNaturalInteger(toIndex)
-    || toIndex >= $array.length
+    || !isBetween(fromIndex, 0, $array.length)
+    || !isBetween(toIndex, 0, $array.length)
     || fromIndex === toIndex
   ) return false;
-
   const [fromElement] = $array.splice(fromIndex, 1);
   $array.splice(toIndex, 0, fromElement);
   return true;
@@ -18,9 +19,11 @@ export function repositionInArray$<T>($array: T[], fromIndex: number, toIndex: n
 /** Moves an element from the original array to a different index in a new array. The copy performed is shallow. */
 export function repositionInArray<T>(array: T[], fromIndex: number, toIndex: number) {
   if (array.length === 0
+    // No negative, out-of-bound, or identical indices
     || !isNaturalInteger(fromIndex)
     || !isNaturalInteger(toIndex)
-    || toIndex >= array.length
+    || !isBetween(fromIndex, 0, array.length)
+    || !isBetween(toIndex, 0, array.length)
     || fromIndex === toIndex
   ) return [...array];
 
